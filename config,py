@@ -1,0 +1,57 @@
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+class Config:
+    # توکن ربات اصلی
+    MAIN_BOT_TOKEN = "8121462258:AAFiosaJfTM3hliLHCtzk8FuALS7-IE6rS8"
+    
+    # کلید API جمینای
+    GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "your-gemini-api-key-here")
+    
+    # تنظیمات دیتابیس
+    DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///war_game.db")
+    
+    # تنظیمات مالی
+    SUBSCRIPTION_PRICE = 59000  # تومان
+    INITIAL_BALANCE = 100000    # واحد پول بازی
+    INITIAL_DIAMONDS = 10       # الماس
+    
+    # تنظیمات جنگ
+    MAX_WAR_DURATION = 7  # روز
+    MIN_ATTACK_INTERVAL = 3600  # ثانیه (1 ساعت)
+    
+    # تنظیمات فروشگاه
+    INCOME_TAX_RATE = 0.1  # 10% مالیات
+    DIAMOND_EXCHANGE_RATE = 10000  # هر الماس = 10000 واحد
+    
+    @property
+    def shop_items(self):
+        """آیتم‌های فروشگاه"""
+        return {
+            'income': [
+                {'id': 1, 'name': 'معدن طلا', 'price': 50000, 'income': 5000, 'type': 'gold_mine'},
+                {'id': 2, 'name': 'پالایشگاه', 'price': 80000, 'income': 8000, 'type': 'refinery'},
+                {'id': 3, 'name': 'مزرعه', 'price': 30000, 'income': 3000, 'type': 'farm'},
+                {'id': 4, 'name': 'کارخانه', 'price': 100000, 'income': 10000, 'type': 'factory'},
+            ],
+            'defense': [
+                {'id': 101, 'name': 'پدافند هوایی', 'price': 20000, 'defense': 50, 'type': 'air_defense'},
+                {'id': 102, 'name': 'دیوار دفاعی', 'price': 15000, 'defense': 30, 'type': 'defense_wall'},
+                {'id': 103, 'name': 'سیستم رادار', 'price': 40000, 'defense': 70, 'type': 'radar_system'},
+                {'id': 104, 'name': 'سامانه پاتریوت', 'price': 80000, 'defense': 90, 'type': 'patriot_system'},
+            ],
+            'offensive': [
+                {'id': 201, 'name': 'موشک بالستیک', 'price': 25000, 'attack': 60, 'type': 'ballistic_missile'},
+                {'id': 202, 'name': 'جنگنده F-35', 'price': 150000, 'attack': 85, 'type': 'f35'},
+                {'id': 203, 'name': 'تانک', 'price': 40000, 'attack': 40, 'type': 'tank'},
+                {'id': 204, 'name': 'ناوشکن', 'price': 200000, 'attack': 95, 'type': 'destroyer'},
+            ],
+            'troops': [
+                {'id': 301, 'name': 'سرباز پیاده', 'price': 1000, 'strength': 10, 'type': 'infantry'},
+                {'id': 302, 'name': 'کماندو', 'price': 5000, 'strength': 25, 'type': 'commando'},
+                {'id': 303, 'name': 'تکاور', 'price': 3000, 'strength': 15, 'type': 'ranger'},
+                {'id': 304, 'name': 'مهندس نظامی', 'price': 4000, 'strength': 20, 'type': 'military_engineer'},
+            ]
+        }
